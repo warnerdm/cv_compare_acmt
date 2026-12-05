@@ -1,11 +1,14 @@
-# cv_compare_acmt status (2026-11-18)
+# cv_compare_acmt status (2026-12-04)
 
 Paper A: which gear limits the precision of species density in an acoustic + midwater trawl survey, and what that
 means for effort. Objectives: `docs/PAPER_A.md`. Dated history: `STATUS_log.md`.
 
 ## State
-- Inputs: the LM EchoNet2Fish version of record v1.3.1, every year 2004-2024 (no 2020 survey); ship transects only
-  (14-32 a year); 2005 nn1/sn6tonn1 split. See CLAUDE.md.
+- Inputs: LM EchoNet2Fish v1.3.7_2026-11-29 (user, 2026-12-04; was the version of record v1.3.1), every year
+  2004-2024 (no 2020 survey), copied by step 09 to inputs/echonet2fish_v1.3.7; ship transects only (14-32 a year);
+  2005 nn1/sn6tonn1 split (still needed). See CLAUDE.md. Same tows and catch as v1.3.1; acoustic differences in
+  output/inputs_v131_vs_v137.csv (STATUS_log 2026-12-04).
+- **Results below are still from v1.3.1**: steps 01-08 not yet rerun on v1.3.7 (waits for the user's OK).
 - Method 1 (analytic: Goodman acoustic + trawl + product variance; five strata above 40 m, one lake-wide deep
   proportion; trawl spread pooled over 2004-2024) run for all 20 years. Results: output/method1_*_<year>.csv;
   figures output/lake_shares_2004_2024.png, lake_density_2004_2024.png.

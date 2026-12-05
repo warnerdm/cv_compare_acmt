@@ -1,15 +1,18 @@
-# Step 09 (run once): copy the inputs of the Lake Michigan EchoNet2Fish version of record into
-# inputs/version_of_record/, with a manifest. Nothing outside the project is read after this step. Every year 2004-2024
-# of steps 01-08 and 10 reads these (user decision, recorded in STATUS.md 2026-11-18).
-# Source: D:/Acoustics/EchoNet2Fish_LM_versions/v1.3.1_2026-11-15/MI<year>/ (EchoNet2Fish 1.3.1; its MANIFEST.csv gives
-# the SHA-256 checked here).
+# Step 09 (run once): copy the inputs of the Lake Michigan EchoNet2Fish version this project uses into
+# inputs/echonet2fish_v1.3.7/, with a manifest. Nothing outside the project is read after this step. Every year
+# 2004-2024 of steps 01-08 reads these.
+# Source (user decision, 2026-12-04; replaces the version of record v1.3.1_2026-11-15, whose copies stay in
+# inputs/version_of_record/): D:/Acoustics/EchoNet2Fish_LM_versions/v1.3.7_2026-11-29/MI<year>/ (EchoNet2Fish 1.3.7;
+# its MANIFEST.csv gives the SHA-256 checked here). v1.3.7 keeps the archival calibrations: fine for within-year work.
 #   ACMT_<year>.RData       the input each year's run read (tows, catch, lengths, Sv/TS); copied
 #   acoustic_<year>.csv     the run's interval x layer output (intlaymeans_nph); copied
 #   trawl_<year>_optrop.csv, trawl_<year>_tr_catch.csv   the RData's optrop and trcatch, written as csv (column names
 #     standardized by EchoNet2Fish, as the run read them). 2013's optrop has no BEG_LATITUDE_DD / BEG_LONGITUDE_DD: they
 #     are filled from its Latitude / Longitude (all 31 tows fall in the same stratum either way; checked 2026-11-18).
-src <- "D:/Acoustics/EchoNet2Fish_LM_versions/v1.3.1_2026-11-15"
-dst <- "D:/pyprojects/cv_compare_acmt/inputs/version_of_record"; dir.create(dst, recursive = TRUE, showWarnings = FALSE)
+VERSION <- "v1.3.7"; VDATE <- "2026-11-29"
+src <- sprintf("D:/Acoustics/EchoNet2Fish_LM_versions/%s_%s", VERSION, VDATE)
+dst <- sprintf("D:/pyprojects/cv_compare_acmt/inputs/echonet2fish_%s", VERSION)
+dir.create(dst, recursive = TRUE, showWarnings = FALSE)
 years <- c(2004:2019, 2021:2024)
 vm <- read.csv(file.path(src, "MANIFEST.csv"))
 sha <- function(f) digest::digest(file = f, algo = "sha256")
@@ -20,7 +23,7 @@ copy_checked <- function(y, from, to) {
 }
 man <- do.call(rbind, lapply(years, function(y) {
   r1 <- copy_checked(y, sprintf("MI%d/ACMT.RData", y), sprintf("ACMT_%d.RData", y))
-  r2 <- copy_checked(y, sprintf("MI%d/L2 Y%d v1.3.1 intlaymeans_nph 2026-11-15.csv", y, y), sprintf("acoustic_%d.csv", y))
+  r2 <- copy_checked(y, sprintf("MI%d/L2 Y%d %s intlaymeans_nph %s.csv", y, y, VERSION, VDATE), sprintf("acoustic_%d.csv", y))
   e <- new.env(); load(file.path(dst, sprintf("ACMT_%d.RData", y)), envir = e)
   op <- EchoNet2Fish:::standardizeTrawl(e$optrop, "optrop")
   if (!"BEG_LATITUDE_DD" %in% names(op)) op$BEG_LATITUDE_DD <- op$Latitude

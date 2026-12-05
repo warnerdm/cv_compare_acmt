@@ -6,14 +6,16 @@ Builds on trawlcomp's first attempt (`D:\pyprojects\trawlcomp\docs\TWO_GEAR_METH
 ## Data and strata
 
 - **Year:** set by env var `YEAR` (2004-2019, 2021-2024; no survey in 2020; default 2021).
-- **Source:** every year's inputs are the Lake Michigan EchoNet2Fish version of record v1.3.1_2026-11-15 (the
-  interval x layer output and the run's trawl tables), copied by step 09 to `inputs/version_of_record/`.
-- **Acoustics:** EchoNet2Fish interval x layer output (`fish_ha`, sigma from in-situ TS; 10 m layers except 2023,
-  5 m). **Ship transects only**, every year (14-32 a year; user 2026-10-26).
+- **Source:** every year's inputs are Lake Michigan EchoNet2Fish v1.3.7_2026-11-29 (the interval x layer output and
+  the run's trawl tables; user, 2026-12-04, replacing the version of record v1.3.1_2026-11-15), copied by step 09 to
+  `inputs/echonet2fish_v1.3.7/`. v1.3.7 keeps the archival calibrations (fine for within-year quantities).
+- **Acoustics:** EchoNet2Fish 1.3.7 interval x layer output (`fish_ha`, sigma from in-situ TS on the same
+  3,000 m x 10 m cell as the Sv in every year; cells with 1 to TSthresh targets get the mean sigma of the same
+  transect and layer, else of the same layer). **Ship transects only**, every year (14-32 a year; user 2026-10-26).
   Each transect is one sampling unit.
   `fish_ha` Inf (sigma = 0, no single targets) or NA is set to 0, as in EchoNet2Fish. 2005: transects nn1 and
   sn6tonn1 share a leg; it is split at the nn/sn boundary (nn1 intervals 1-9 and sn6tonn1 intervals 10-16 left out).
-- **Trawl:** the year's midwater tows in the version of record. For the trawl spread and the deep proportion, all
+- **Trawl:** the year's midwater tows in v1.3.7 (the same tows and catch as v1.3.1 in every year). For the trawl spread and the deep proportion, all
   years are pooled (2004-2019, 2021-2024: 20 years).
 - **Strata:** the five original strata (nn, no, sn, so, wn) from `data/gis/final_five_strata_new.shp`. Intervals and
   tows are placed by point-in-polygon; a sampling unit goes whole to the stratum holding the majority of its

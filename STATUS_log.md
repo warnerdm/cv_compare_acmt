@@ -2,6 +2,22 @@
 
 Dated entries, newest first. The current state is in STATUS.md.
 
+## 2026-12-04
+- Inputs switched from the LM EchoNet2Fish version of record v1.3.1_2026-11-15 to v1.3.7_2026-11-29 (user decision;
+  v1.3.7 puts Sv and TS on one 3,000 m x 10 m grid every year, EchoNet2Fish 1.3.7, few-target cells get a
+  transect/layer sigma; archival calibrations, so within-year work only). Step 09 now copies v1.3.7 into
+  inputs/echonet2fish_v1.3.7 (40 files, SHA-256 = v1.3.7 MANIFEST.csv; 40 trawl csvs written); R/paths.R reads it.
+  The v1.3.1 copies stay in inputs/version_of_record.
+- v1.3.1 vs v1.3.7 inputs (work/compare_v131_v137*.R; output/inputs_v131_vs_v137.csv): tows and catch identical in all
+  20 years; transects identical. Cells differ only in 2005 (no4 10 -> 136 cells, bad-data regions removed; intervals
+  382 -> 389 after the split), 2011 (nnlud 14 -> 26 cells) and 2023 (2,500 m x 5 m -> 3,000 m x 10 m: 180 -> 152
+  intervals, 3,393 -> 1,465 cells). Summed cell fish_ha v1.3.7 / v1.3.1: x1.03-2.02 (2004 1.08, 2005 1.51, 2009 1.74,
+  2011 1.93, 2014 1.96, 2019 2.02, 2024 1.03); at >= 40 m x7-106 in 2004-2011 (deep cells now get TS) and 2023 (x12),
+  x1.03-1.89 in 2012-2022 and 2024.
+- 2005 shared leg: still in v1.3.7 (nn1 and sn6tonn1 intervals 1-15 at the same positions), so the split
+  (R/data.R EXCLUDED_INTERVALS) stays.
+- Not rerun: steps 01-08 results in output/ are still v1.3.1 (waiting for the user's OK).
+
 ## 2026-11-19
 - Adams et al. (2006, NAJFM 26:612-621) reproduction begun (user; moved here from trawlcomp before anything was written
   there). Their tows are TARGET 210 "Fall Acoustic/Midwater Trawl Stdy" in the USGS release (dates match the paper's

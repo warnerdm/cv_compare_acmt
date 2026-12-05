@@ -1,9 +1,10 @@
 # Data locations (all inside the project; read only)
 ROOT        <- "D:/pyprojects/cv_compare_acmt"
 DATA_DIR    <- file.path(ROOT, "data")
-# Inputs of every year: the LM EchoNet2Fish version of record v1.3.1_2026-11-15 (user decision; STATUS.md 2026-11-18),
+# Inputs of every year: LM EchoNet2Fish v1.3.7_2026-11-29 (user decision 2026-12-04; replaced the version of record
+# v1.3.1_2026-11-15, whose copies stay in inputs/version_of_record/),
 # copied by step 09 (acoustic_<year>.csv, trawl_<year>_<table>.csv; manifest.csv gives each file's source and SHA-256).
-VOR_DIR     <- file.path(ROOT, "inputs", "version_of_record")
+VOR_DIR     <- file.path(ROOT, "inputs", "echonet2fish_v1.3.7")
 # Survey year: env var YEAR (default 2021): 2004-2019, 2021-2024 (no 2020 survey). Ship transects only, every year.
 YEAR        <- as.integer(Sys.getenv("YEAR", "2021"))
 YEARS       <- c(2004:2019, 2021:2024)

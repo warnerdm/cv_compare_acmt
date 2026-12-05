@@ -1,6 +1,7 @@
 # Paper A: which gear limits the precision of species density in an acoustic + midwater trawl survey?
 
-Lake Michigan, 2004-2024 (no 2020 survey), ship transects + midwater tows, EchoNet2Fish version of record v1.3.1.
+Lake Michigan, 2004-2024 (no 2020 survey), ship transects + midwater tows, LM EchoNet2Fish v1.3.7 (user, 2026-12-04;
+v1.3.1 before).
 Objectives agreed in general by the user (2026-11-18); whether each is "done" is still to be discussed.
 
 ## Objectives
