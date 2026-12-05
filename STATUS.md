@@ -8,14 +8,14 @@ means for effort. Objectives: `docs/PAPER_A.md`. Dated history: `STATUS_log.md`.
   2004-2024 (no 2020 survey), copied by step 09 to inputs/echonet2fish_v1.3.7; ship transects only (14-32 a year);
   2005 nn1/sn6tonn1 split (still needed). See CLAUDE.md. Same tows and catch as v1.3.1; acoustic differences in
   output/inputs_v131_vs_v137.csv (STATUS_log 2026-12-04).
-- **Results below are still from v1.3.1**: steps 01-08 not yet rerun on v1.3.7 (waits for the user's OK).
 - Method 1 (analytic: Goodman acoustic + trawl + product variance; five strata above 40 m, one lake-wide deep
-  proportion; trawl spread pooled over 2004-2024) run for all 20 years. Results: output/method1_*_<year>.csv;
-  figures output/lake_shares_2004_2024.png, lake_density_2004_2024.png.
-- Pattern: alewife acoustic-limited in most years (exceptions 2006, 2008, 2021); smelt trawl-limited in most years
-  (acoustic larger 2007, 2009, 2011); bloater trawl-limited while scarce (2004-2007, 2010-2013), acoustic-limited
-  2009, 2015, 2019, 2021, 2022.
-- Strata with no upper tow borrow their half's tows: so 2013-2014 (sn + wn), wn 2010 (sn + so).
+  proportion; trawl spread pooled over 2004-2024) run for all 20 years on v1.3.7 (2026-12-04). Results:
+  output/method1_*_<year>.csv; figures output/lake_shares_2004_2024.png, lake_density_2004_2024.png. The v1.3.1
+  results are kept in output/v1.3.1_results; lake comparison output/method1_lake_v131_vs_v137.csv.
+- Pattern (v1.3.7): alewife acoustic-limited in most years (trawl larger 2006, 2007, 2008, 2015, 2021); smelt
+  trawl-limited except 2007, 2009, 2011; bloater trawl-limited while scarce (2004-2008, 2010-2014, 2017, 2018),
+  acoustic-limited 2009, 2015, 2016, 2019, 2021-2024. Only change from v1.3.1: alewife 2007 (acoustic share 0.51 -> 0.35).
+- Strata with no upper tow take their half's tows: so 2013-2014 (sn + wn), wn 2010 (sn + so).
 
 - Adams et al. (2006) reproduction started (2026-11-19): 1994-95 tows copied (step 10); Figure 2 rebuilt (step 11,
   output/adams_fig2_1994_1995.png) from 1994 Grayling + 1995 Steelhead = 142 tows (paper 141).

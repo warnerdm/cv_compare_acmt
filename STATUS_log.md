@@ -16,7 +16,13 @@ Dated entries, newest first. The current state is in STATUS.md.
   x1.03-1.89 in 2012-2022 and 2024.
 - 2005 shared leg: still in v1.3.7 (nn1 and sn6tonn1 intervals 1-15 at the same positions), so the split
   (R/data.R EXCLUDED_INTERVALS) stays.
-- Not rerun: steps 01-08 results in output/ are still v1.3.1 (waiting for the user's OK).
+- Rerun on v1.3.7 (user's OK): steps 01-06 for all 20 years, then 07-08 (work/run_all_years.sh); all ok. v1.3.1
+  results kept in output/v1.3.1_results; work/compare_results_v131_v137.R -> output/method1_lake_v131_vs_v137.csv.
+  Lake density v1.3.7 / v1.3.1: alewife x1.04-2.53, smelt x1.04-2.66, bloater x1.04-3.03 except where bloater was
+  scarce in v1.3.1 (2004 x6.8, 2010 x21.5, 2011 x5.3: deep cells now get TS). Bloater CV falls where it was huge
+  (2004 7.28 -> 1.08, 2010 17.36 -> 1.36, 2011 2.85 -> 1.06). The limiting gear (larger of acoustic / trawl share) is
+  unchanged in 59 of 60 year x species; alewife 2007 goes from acoustic (share 0.51) to trawl (0.35). Acoustic shares
+  mostly drop a little (more fish where tows are few); bloater 2023 acoustic share 0.55 -> 0.93 (density x3.0).
 
 ## 2026-11-19
 - Adams et al. (2006, NAJFM 26:612-621) reproduction begun (user; moved here from trawlcomp before anything was written
